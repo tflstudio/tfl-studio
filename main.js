@@ -3,15 +3,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Hạn chế kéo, sao chép và lưu nội dung (chỉ gây khó, không chặn được người rành kỹ thuật)
-  for (const type of ['contextmenu', 'dragstart', 'copy', 'cut', 'selectstart']) {
-    document.addEventListener(type, (e) => e.preventDefault());
-  }
-  addEventListener('keydown', (e) => {
-    const k = e.key.toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'u', 'p'].includes(k)) e.preventDefault();
-  });
-
   // Quầng sáng theo con trỏ
   if (fine) {
     addEventListener('pointermove', (e) => {
@@ -93,8 +84,9 @@
     });
     stage.addEventListener('pointerleave', () => { phone.style.setProperty('--ry', '0deg'); phone.style.setProperty('--rx', '0deg'); });
   }
-  const gifts = ['🌹', '🍩', '🎁', '💎', '⭐', '🧸'];
+  const gifts = ['🌼', '🧧', '🎁', '💛', '✨', '🌸'];
   const dropGift = () => {
+    if(drops.childElementCount>=16)return;
     const gift = document.createElement('span');
     gift.className = 'drop';
     gift.textContent = gifts[Math.floor(Math.random() * gifts.length)];
@@ -110,7 +102,18 @@
     setTimeout(() => toast.classList.remove('pop'), 350);
   };
   phone.addEventListener('click', dropGift);
-  if (!reduce) setInterval(() => { if (!document.hidden) dropGift(); }, 2600);
+  phone.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dropGift();}});
+  document.getElementById('giftBurst').addEventListener('click',()=>{
+    dropGift();
+    if(reduce || phone.querySelectorAll('.fx-spark').length>24)return;
+    for(let i=0;i<24;i++){
+      const p=document.createElement('i');p.className='fx-spark';phone.append(p);
+      const a=i/24*Math.PI*2;
+      const anim=p.animate([{opacity:1,transform:'translate(0,0) scale(1.8)'},{opacity:0,transform:`translate(${Math.cos(a)*150}px,${Math.sin(a)*180}px) scale(.2)`}],{duration:900,easing:'ease-out'});
+      anim.onfinish=()=>p.remove();
+    }
+  });
+  if (!reduce) setInterval(() => { if (!document.hidden && phone.getBoundingClientRect().bottom>0 && phone.getBoundingClientRect().top<innerHeight) dropGift(); }, 2600);
 
   // Bản demo Hành động & Sự kiện
   const demo = {
@@ -191,8 +194,8 @@
     const resize = () => {
       w = canvas.width = canvas.offsetWidth * devicePixelRatio;
       h = canvas.height = canvas.offsetHeight * devicePixelRatio;
-      parts = Array.from({ length: Math.min(70, Math.floor(w / 24)) }, () => ({
-        x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.6 + .4,
+      parts = Array.from({ length: 24 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 2 + 2,
       }));
     };
     resize();
@@ -202,20 +205,25 @@
       mouse.x = (e.clientX - r.left) * devicePixelRatio;
       mouse.y = (e.clientY - r.top) * devicePixelRatio;
     });
+    let frame=0,visible=true;
+    const sync=()=>{document.body.classList.toggle('page-paused',document.hidden);if(document.hidden||!visible){cancelAnimationFrame(frame);frame=0;}else if(!frame)frame=requestAnimationFrame(draw);};
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(canvas);
+    document.addEventListener('visibilitychange',sync);
     const draw = () => {
+      frame=0;if(document.hidden||!visible)return;
       ctx.clearRect(0, 0, w, h);
       for (const p of parts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
         if (d < 140 * devicePixelRatio && d > 0) { p.vx += (dx / d) * .04; p.vy += (dy / d) * .04; }
         p.vx *= .98; p.vy *= .98;
-        p.x += p.vx + Math.sign(p.vx || 1) * .15; p.y += p.vy;
+        p.x += p.vx + Math.sign(p.vx || 1) * .15; p.y += p.vy + .35 * devicePixelRatio;
         if (p.x < 0) p.x = w; if (p.x > w) p.x = 0; if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * devicePixelRatio, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,.45)';
+        ctx.ellipse(p.x, p.y, p.r * devicePixelRatio, p.r * .45 * devicePixelRatio, p.x / 120, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,213,112,.65)';
         ctx.fill();
       }
-      requestAnimationFrame(draw);
+      frame=requestAnimationFrame(draw);
     };
     draw();
   }

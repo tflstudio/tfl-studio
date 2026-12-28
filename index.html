@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=tet-fixed-2" />
   </head>
   <body>
+    <a class="skip-link" href="#tinh-nang">Đi đến nội dung</a>
     <div class="cursor-glow" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><i></i></div>
 
     <header class="top" id="top">
-      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34" /><span>TFL</span></a>
+      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34" /><span>TFL <small>STUDIO</small></span></a>
       <nav>
         <a href="#tinh-nang">Tính năng</a>
         <a href="#hanh-dong">Hành động</a>
@@ -28,27 +29,27 @@
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero"><div class="tet-seal" aria-hidden="true">春<span>XUÂN</span></div>
         <canvas class="particles" aria-hidden="true"></canvas>
         <div class="orb orb-a" aria-hidden="true"></div>
         <div class="orb orb-b" aria-hidden="true"></div>
         <div class="hero-text reveal">
-          <p class="eyebrow"><i></i> Phần mềm cho Windows</p>
-          <h1>Overlay cho TikTok LIVE,<br /><span class="grad">đẹp như studio</span> ngay trên máy bạn</h1>
-          <p class="lead">TFL nhận quà, tim, lượt theo dõi và bình luận từ phòng LIVE rồi phát hiệu ứng, âm thanh và thông báo lên màn hình dọc. Không cần mật khẩu TikTok.</p>
+          <p class="eyebrow"><i></i> TFL STUDIO · KHAI XUÂN RỰC RỠ</p>
+          <h1>Khai xuân lên sóng.<br /><span class="grad">Đón lộc,<br />kết nối niềm vui.</span></h1>
+          <p class="lead">Hũ quà, linh vật và hiệu ứng phản hồi theo từng tương tác TikTok LIVE. Tất cả trong một không gian điều khiển dành riêng cho buổi phát sóng của bạn.</p>
           <div class="actions">
             <a class="btn magnetic" href="https://github.com/tflstudio/tfl-studio/releases/latest/download/TFL-Setup.exe"><span>Tải bản cài</span></a>
             <a class="btn ghost magnetic" href="#hu-qua"><span>Xem mẫu hũ</span></a>
           </div>
           <ul class="stats">
-            <li><b>100+</b><span>mẫu hũ quà</span></li>
-            <li><b>20+</b><span>linh vật</span></li>
-            <li><b>10000+</b><span>lớp phủ &amp; hiệu ứng</span></li>
+            <li><b>Tùy biến</b><span>theo phong cách kênh</span></li>
+            <li><b>Tương tác</b><span>theo sự kiện LIVE</span></li>
+            <li><b>Chủ động</b><span>thử trước khi lên sóng</span></li>
           </ul>
         </div>
 
-        <div class="stage reveal" id="stage">
-          <div class="phone" id="phone">
+        <div class="stage reveal" id="stage"><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><span class="preview-label">KHÔNG GIAN LIVE CỦA BẠN · BẢN MINH HỌA</span>
+          <div class="phone" id="phone" role="button" tabindex="0" aria-label="Chạm để thử thả quà vào hũ">
             <div class="phone-screen">
               <div class="live-bar"><span class="dot"></span> LIVE <em>1.2K</em></div>
               <img class="hero-jar" id="heroJar" src="assets/jars/cao-tuyet.png" alt="Hũ quà Cáo Tuyết" />
@@ -57,6 +58,7 @@
               <div class="toast" id="toast">🎁 Người xem vừa tặng quà</div>
             </div>
           </div>
+          <div class="studio-tools"><button id="giftBurst" type="button">✦ Gửi lộc đầu xuân</button><span>Chạm vào khung LIVE để tặng quà thử</span></div>
         </div>
       </section>
 
@@ -148,7 +150,7 @@
         <div class="section-head reveal">
           <p class="eyebrow"><i></i> Mẫu hũ</p>
           <h2>Chọn hũ quà hợp với kênh của bạn</h2>
-          <p class="sub">Bấm vào một mẫu để xem hũ đó trên màn hình dọc. Còn nhiều mẫu khác trong thư viện của TFL.</p>
+          <p class="sub">Bấm vào một mẫu để xem hũ đó trên màn hình dọc. Khám phá thêm trong thư viện TFL. Giá dưới đây mang tính tham khảo; giá thanh toán hiển thị trong ứng dụng.</p>
         </div>
         <div class="jar-grid" id="jarGrid">
           <button class="jar-card reveal" data-jar="cao-tuyet" data-name="Cáo Tuyết" data-price="10.000 đ"><img src="assets/jars/cao-tuyet.png" alt="Hũ Cáo Tuyết" loading="lazy" /><b>Cáo Tuyết</b><span>10.000 đ</span></button>
@@ -187,17 +189,17 @@
 
       <section id="tai-ve" class="section">
         <div class="cta reveal">
-          <h2>Sẵn sàng cho buổi LIVE tiếp theo?</h2>
+          <h2>Mở đầu năm mới, tỏa sáng cùng TFL.</h2>
           <p>Dành cho Windows 10 và Windows 11, bản 64-bit.</p>
           <a class="btn magnetic" href="https://github.com/tflstudio/tfl-studio/releases/latest/download/TFL-Setup.exe"><span>Tải bản cài mới nhất</span></a>
-          <p class="muted">Phiên bản 0.2.34 · Nếu không tải được, dùng <a href="https://drive.google.com/file/d/1Rgv8XtudKQ_9352sVr1s9umkswDtOTx5/view?usp=sharing" target="_blank" rel="noopener">link dự phòng trên Google Drive</a></p>
+          <p class="muted">Nếu không tải được, dùng <a href="https://drive.google.com/file/d/1Rgv8XtudKQ_9352sVr1s9umkswDtOTx5/view?usp=sharing" target="_blank" rel="noopener">link dự phòng trên Google Drive</a></p>
           <!-- THAY_LIEN_HE: thay href="#" bằng link Zalo / Facebook / TikTok -->
-          <p class="muted">Cần bản quyền hoặc hỗ trợ? <a href="#">Liên hệ</a></p>
+          <p class="muted">Xem hướng dẫn thiết lập tại <a href="#cach-dung">Bắt đầu với TFL</a>.</p>
         </div>
       </section>
     </main>
 
-    <footer>© <span id="year"></span> D2M Tech · TFL</footer>
-    <script src="main.js"></script>
+    <footer><strong>TFL STUDIO</strong><br />Không gian sáng tạo cho buổi LIVE của bạn.<br />© <span id="year"></span> D2M Tech · TFL</footer>
+    <script src="main.js?v=tet-fixed-2"></script>
   </body>
 </html>
